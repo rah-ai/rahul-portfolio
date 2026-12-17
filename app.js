@@ -1,10 +1,11 @@
-import {tunnel} from './tunnel.js'
-import {crew} from './crew.js'
-import {looks,current} from './looks.js'
-import {horizon} from './horizon.js'
-import {arcade} from './arcade.js'
-import {track} from './track.js'
-import {studio} from './studio.js'
+import {modes} from './modes.js?v=night7'
+import {tunnel} from './tunnel.js?v=night7'
+import {crew} from './crew.js?v=night7'
+import {looks,current} from './looks.js?v=night7'
+import {horizon} from './horizon.js?v=night7'
+import {arcade} from './arcade.js?v=night7'
+import {track} from './track.js?v=night7'
+import {studio} from './studio.js?v=night7'
 const projects=[
 ['Home','Hi, I’m<br>Rahul','AI/ML & Full-Stack Engineer<br>building interactive software.','Portfolio  /  2026','','','Start the story'],
 ['My story','Inside the<br>archive','I’m Rahul, a final-year computer engineering student. I turn machine learning experiments into tools people can use.','About me','','','Explore my work'],
@@ -31,14 +32,14 @@ projects.forEach(([name],i)=>{
  let a=document.createElement('div');a.style='height:100vh;scroll-snap-align:start';document.body.append(a)
  let b=document.createElement('button');b.ariaLabel='Open '+name;b.onclick=()=>go(i);$('#progress').append(b)
 })
-import {instrument} from './sound.js'
+import {instrument} from './sound.js?v=night7'
 const music=instrument()
 function toggle(){ $('#sound').innerHTML='<b>'+ '<s></s>'.repeat(5)+'</b>Sound '+(sound?'on':'off');$('#sound').setAttribute('aria-pressed',sound)}
 toggle();$('#sound').onclick=()=>{sound=music.toggle();toggle()}
 const flip=i=>[2,3,6,7,10,11].includes(i)
 const pad=i=>String(i).padStart(2,'0')
 const games=arcade(music,open,go,projects,colors)
-import {install} from './mix.js'
+import {install} from './mix.js?v=night7'
 const extras=install({games,go,projects,colors,current:()=>index,reduce,music})
 function change(i){
  $('#tour').hidden=i!==0
@@ -75,10 +76,12 @@ function directory(work){
  show(work?'Selected projects':'All chapters',projects.map(([name],i)=>work&&(i<2||i>5)?'':((!work&&groups[i]?'<div class="section">'+groups[i]+'</div>':'')+'<button data-jump="'+i+'"><small>'+pad(work?i-1:i+1)+'</small>'+name+'</button>')).join(''))
 }
 $('#chapters').onclick=()=>directory(false);$('#work').onclick=()=>directory(true)
+$('#menuBtn').onclick=()=>show('Navigation',['Work','About','Contact','Playground','Mini crew','Disk studio','Chapters'].map((name,j)=>'<button data-link="'+['work','about','contact','modesBtn','closet','studioBtn','chapters'][j]+'">'+name+'</button>').join(''))
 $('#about').onclick=()=>go(1)
 $('#contact').onclick=()=>show('Contact','<h2>Let’s talk.</h2><p>For work or collaboration, email me at <a href="mailto:rah.mak1922@gmail.com">rah.mak1922@gmail.com</a>.</p><button id="clip">Copy email</button>')
 $('article').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return
+ if(b.dataset.link){dlg.close();$('#'+b.dataset.link).click();return}
  if(b.id==='clip'){try{await navigator.clipboard.writeText('rah.mak1922@gmail.com');b.textContent='Email copied';music.play('copy')}catch{b.textContent='Select the email above to copy'};return}
  if(b.dataset.jump){dlg.close();go(Number(b.dataset.jump))}
 }
@@ -96,15 +99,16 @@ function open(){
 }
 $('#action').onclick=open
 onkeydown=e=>{if(document.querySelector("dialog[open]"))return;let dir={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(dir){e.preventDefault();go(index+dir)}}
-import {guide} from './guide.js'
+import {guide} from './guide.js?v=night7'
 const canvas=document.createElement('canvas'),c=canvas.getContext('2d'),pick=$('#pick'),buddy=$('#guide')
 $('#scene').append(canvas)
 let W,H,S,D,drag=null,turn=0,moved=false,hover=0,target=0
 function resize(){
- W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,1.65)
+ const chapter=H?Math.round(scrollY/H):null,oldH=H;W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,1.65)
  canvas.width=W*D;canvas.height=H*D;canvas.style.width=W+'px';canvas.style.height=H+'px'
  S=mobile.matches?Math.min(W*.65,H*.285):Math.min(W*.355,H*.515)
  document.querySelectorAll('body>div').forEach(a=>a.style.height=H+'px')
+ if(chapter!==null&&oldH!==H)scrollTo({top:chapter*H,behavior:'instant'})
 }
 resize();addEventListener('resize',resize)
 onpointermove=e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5
@@ -122,10 +126,12 @@ function say(msg){
 buddy.onclick=()=>{say([remarks[index],'Namaste!','Try dragging the model.',index===12?'My email is in Contact.':'Keep scrolling!'][replies++%4]);music.play('hello',replies-1)}
 await Promise.all(['700 200px Pen','30px Mono','900 64px Inter'].map(f=>document.fonts.load(f)))
 crew(()=>index,music,say)
+const labs=modes({games,music,projects,colors,index:()=>index,say,go})
 const render=studio(c),mini=guide(c),run=track($('#track'),projects.length)
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x)
 function frame(t){
  requestAnimationFrame(frame)
+ if(labs.field.open)return
  let dt=Math.min(100,t-prev);if(dt<((document.querySelector("dialog[open]"))?55:16))return;prev=t
  if(first===null){first=t;if(scrollY<20)say(remarks[0])}
  let no=reduce.matches,goal=Math.min(projects.length-1,Math.max(0,scrollY/H))
@@ -144,6 +150,7 @@ function frame(t){
  const pan=no?0:pos-i
  if(!no)tunnel(c,W,H,pos,arc,colors[i],dx,dy)
  c.save();c.globalAlpha=1-arc**7*.97
+ labs.sky(c,W,H,time,mobileNow,x)
  horizon(c,W,H,time,x,colors[i],mobileNow)
  render(i,time,x,y,size*(1+.065*hover+arc*.29+(1-entry)*.53),turn+(no?0:dx*.42)+pan*2.72+(1-entry)*1.32,no?0:dy*.28,hover,colors[i],pan,dx,dy,W,H,projects[i][0])
  c.restore()

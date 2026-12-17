@@ -1,5 +1,5 @@
-import {current} from './looks.js'
-import {guide} from './guide.js'
+import {current} from './looks.js?v=night7'
+import {guide} from './guide.js?v=night7'
 const titles=['Spot the overlap','Signal watch','Route the work','Prompt lab']
 const help=[
  'Pick the same company in both funds. Find all three pairs.',
@@ -45,8 +45,9 @@ export function arcade(music,open,go,projects,colors){
  cleared.add(i);try{localStorage.setItem(key,JSON.stringify([...cleared]))}catch{}
  $('#play span').textContent='Play again'
  document.dispatchEvent(new CustomEvent('diskwon',{detail:i}))
- coach(cleared.size===4?'All four collected! Thanks for playing.':'Nicely done! You earned the '+projects[i][0]+' disk and a new beat.',true)
+ coach(cleared.size===4?'All four disks collected! Signal Vault unlocked.':'Nicely done! You earned the '+projects[i][0]+' disk and a new beat.',true)
  board.innerHTML='<div class="win"><svg viewBox="0 0 80 80" aria-hidden="true"><path fill="currentColor" d="M4 4h60l12 12v60H4z"/><path fill="#242329" d="M19 4h37v25H19zM13 38h54v34H13z"/><path fill="#fff9ed" d="M44 7h7v17h-7zM19 44h42v23H19z"/><path fill="none" stroke="#141412" stroke-width="4" d="m29 54 7 7 15-13"/></svg><div class="counter">'+cleared.size+' / 4 disks collected</div><h3>'+projects[i][0]+'</h3>'+(k===3?'<p class="focus">'+prompt+'.</p>':'')+'<p>'+insight[k]+'</p><button id="remixWin">Mix my disks</button></div>'
+ if(cleared.size===4){const btn=document.createElement("button");btn.id="vaultWin";btn.textContent="Enter Signal Vault";btn.onclick=()=>{dlg.close();document.dispatchEvent(new Event("vault"))};board.querySelector(".win").append(btn)}
  $('#remixWin').onclick=()=>{dlg.close();document.querySelector('#studioBtn').click()}
  advance.textContent=i===5?'Continue':'Next project';$('#again').textContent='Replay';music.play('clear')
  advance.focus({preventScroll:true})

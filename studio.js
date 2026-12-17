@@ -1,5 +1,5 @@
 import * as T from './three.js'
-import {part,profile,circle,drawMesh,disk,assembly} from './disk.js'
+import {part,profile,circle,drawMesh,disk,assembly} from './disk.js?v=night7'
 const tau=Math.PI*2, cos=Math.cos,sin=Math.sin
 let C,time,accent,id,phase
 const coal='#201f20',ink='#141416',ivory='#efe7d4',red='#ff5922'
@@ -186,9 +186,12 @@ export function studio(ctx){
  }
  const files=assembly(),arts={}
  let stars=Array.from({length:185},()=>[Math.random(),Math.random(),Math.random()])
- return function render(k,clock,x,y,size,angle,tilt,action,color,tween,dx,dy,w,h,title){
+ return function render(k,clock,x,y,size,angle,tilt,action,color,tween,dx,dy,w,h,title,loose=false){
+ C=ctx
  time=clock;accent=color;id=k;phase=tween
  const s=size/1000
+ if(loose&&k>=13){let key=keys[k-13];id=0;key.position.set(0,0,0);key.rotation.set(-.45,angle,.15);key.scale.setScalar(7);key.updateMatrixWorld(true);C.save();C.translate(x,y);C.scale(s,s);drawMesh(C,key,s);C.restore();return}
+ if(!loose){
  C.save()
  C.translate(x,y)
  let light=C.createRadialGradient(0,0,0,0,0,size*.98)
@@ -208,8 +211,9 @@ export function studio(ctx){
  if(q>.96){box(sx-3*m,sy,6*m,.8,accent);box(sx,sy-3*m,.8,6*m,accent)}
  else dot(sx,sy,.3+q*.84,'#fff9')
  }
+ }
  C.save();C.translate(x,y+sin(time*1.38)*size*.022);C.scale(s,s)
- orbit(false,s,angle,tilt,action)
+ if(!loose)orbit(false,s,angle,tilt,action)
  let p=models[k]
  let rx=-.33+tilt+.055*sin(.97*time),ry=-.52+angle+.10*sin(time*.69),rz=-.115+.048*sin(time*.85)
  if(k===0||k===5||k===7){
@@ -247,7 +251,7 @@ export function studio(ctx){
  p.updateMatrixWorld(true)
  for(let m of p.children)drawMesh(C,m,s)
  }
- orbit(true,s,angle,tilt,action)
+ if(!loose)orbit(true,s,angle,tilt,action)
  C.restore()
  }
 }

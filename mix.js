@@ -1,4 +1,4 @@
-import {disk} from './disk.js'
+import {disk} from './disk.js?v=night7'
 const $=q=>document.querySelector(q)
 const base=['10001010','10001000','00100010','01010101']
 const bonus=['11010011','10010110','01011010','10111011']

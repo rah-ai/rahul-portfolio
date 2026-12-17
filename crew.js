@@ -1,5 +1,5 @@
-import {guide} from './guide.js'
-import {looks,current,pin} from './looks.js'
+import {guide} from './guide.js?v=night7'
+import {looks,current,pin} from './looks.js?v=night7'
 export function crew(index,music,say){
  const d=document.createElement('dialog')
  d.id='wardrobe'
@@ -73,5 +73,10 @@ export function crew(index,music,say){
  canvas.onclick=()=>{if(!group){pose=performance.now();music.play('hello',n%4)}}
  $('.clTop button').onclick=()=>d.close()
  d.onclose=()=>cancelAnimationFrame(frame)
- document.querySelector('#closet').onclick=()=>{group=false;d.showModal();select(current(index()));music.play('open',n)}
+ document.querySelector('#closet').onclick=()=>{group=false
+ Array.from($('#swatches').children).forEach((b,i)=>{
+ const [label,,base,trim]=looks[i]
+ b.title=label;b.ariaLabel=label;b.style.background='linear-gradient(125deg,'+base+' 55%,'+trim+' 56%)'
+ })
+ d.showModal();select(current(index()));music.play('open',n)}
 }

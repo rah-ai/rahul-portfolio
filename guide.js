@@ -1,5 +1,5 @@
-import {looks} from './looks.js'
-import {portrait} from './portrait.js'
+import {looks} from './looks.js?v=night7'
+import {portrait} from './portrait.js?v=night7'
 import * as T from './three.js'
 const skin=['#ffd09b','#bc7143','#70371d'],hair=['#53403a','#211a1a','#0d0b0a'],pants=['#636774','#2c313e','#131420'],orange=['#ffa459','#fb5620','#a7290b'],white=['#ffffff','#ebded0','#ab978b'],black=['#503527','#241819','#0e0b0e']
 export function guide(c){
@@ -44,13 +44,13 @@ export function guide(c){
  const a=j===1?lift:0,v=.16+step*.45*j+a*(2.18+.37*sin(t*12))
  const arm=vec(j*39,-132,0),elbow=vec(j*(44+25*sin(v)),-130+27*cos(v),0)
  const hand=vec(j*(47+27*sin(v)+30*sin(v+.28)),-130+27*cos(v)+35*cos(v+.28),11)
- limb(arm,elbow,29,id?coat:brown);if(namaste&&wave>0)continue
- limb(elbow,hand,18,id?coat:skin)
+ limb(arm,elbow,29,kind!=="polo"?coat:brown);if(namaste&&wave>0)continue
+ limb(elbow,hand,18,kind!=="polo"?coat:skin)
  orb(root,(hand.x-3)/cos(root.rotation.y),hand.y,10,13,16,skin,v*j)
  if(a>.45)for(let i=-1;i<=1;i++)limb({x:hand.x+i*6,y:hand.y-6},{x:hand.x+i*9,y:hand.y-19+Math.abs(i)*4},6,skin)
  }
 
- if(id){
+ if(id||kind!=="polo"){
  limb(vec(0,-128,0),vec(0,-90,0),85,coat)
  const stripe=(x,y,X,Y,w,col=edge)=>limb(vec(x,y,27),vec(X,Y,27),w,col)
  stripe(0,-140,0,-59,3)

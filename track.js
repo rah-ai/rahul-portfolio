@@ -3,7 +3,7 @@ export function track(canvas,count){
  const c=canvas.getContext('2d')
  let facing=1,elapsed=0,last=0,remain=0
  return (pos,old,t,quiet,color)=>{
- const width=innerWidth,unit=width<620?1.5:2,dpr=Math.min(2,devicePixelRatio)
+ const width=innerWidth,unit=innerHeight<600?1.15:width<620?1.4:2,dpr=Math.min(2,devicePixelRatio)
  if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(60*dpr)){
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(60*dpr)
  }

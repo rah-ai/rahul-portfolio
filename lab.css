@@ -1,0 +1,141 @@
+#modesBtn,.labTop,.tools{display:flex;align-items:center;gap:9px}
+#modesBtn svg,#modesBtn:hover{color:var(--accent)}
+.night main{background:radial-gradient(ellipse at 60% 55%,#34165b,#0b0b30 52%,#030315)}
+.night #action{background:var(--accent);color:#090622;box-shadow:0 0 32px #4ff6ff42}
+.night h1{text-shadow:0 0 42px #88aaff63}
+.night :is(#studioBtn,#closet) svg,.night .labTop,.night .clTop b,.night .clTop small{color:#66ffff}
+.night dialog{background:#100e26;border-color:#6bfcff60}
+.night #wear,.night #listen{background:#62ffef}
+.lab{padding:20px;width:min(92vw,470px);max-height:94dvh;color:#fff5e8;background:radial-gradient(ellipse at top left,#33231e,#151518 60%)}
+.labTop{justify-content:space-between;letter-spacing:.11em;font:14px Mono;color:#ff935a;text-transform:uppercase}
+.labTop button{border-radius:50%;border:1px solid #fff4;color:white;font:24px Inter;width:42px;height:42px}
+.option{width:100%;text-align:left;display:grid;gap:6px;padding:17px 0;border-top:1px solid #fff2;margin-top:12px}
+.option b{font:640 26px Inter;letter-spacing:-.05em}
+.option span,.hint{font:14px/1.4 Inter;color:#c4bfbb}
+.option:not(:disabled):hover b{color:#ff9763}
+.option:disabled{cursor:default;transform:none;color:#beb8b1}
+#disks,#signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#disks button,.tools button,#signals button,#watch,#board #vaultWin{padding:12px 4px;border-radius:12px;background:#ffffff0c;border:1px solid #fff3;font:600 14px Inter;min-height:44px}
+#disks button:hover,.tools button:hover{border-color:#ff9966}
+#board #vaultWin{margin:8px;padding:10px 14px}
+#field[open]{display:flex;flex-direction:column;gap:10px;width:96vw;height:94dvh;max-width:1200px;padding:12px 16px}
+#field canvas{width:100%;min-height:0;flex:1;touch-action:none;cursor:grab;border-radius:12px;border:1px solid #ffffff25;background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/23px 23px,#08090e}
+.tools button{flex:1}
+.tools #scatter,#watch{background:#ff8655;color:#151218}
+.hint{text-align:center;font-size:12px}
+#prompt{min-height:48px}
+#signals button{height:clamp(65px,14dvh,120px);border:1px solid var(--tone);color:var(--tone)}
+#signals button.on{background:var(--tone);color:#111;box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent)}
+#watch{width:100%;margin-top:16px}#watch:disabled{opacity:.55}
+dialog{overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+button{touch-action:manipulation}
+@media(max-width:1000px){#modesBtn span,#closet span,#studioBtn span{display:none}nav{gap:2vw}}
+@media(max-width:620px){
+ main{--pad:3vw}header{top:max(6px,1.6dvh)}nav{font-size:13px;gap:1vw}
+ nav button,#home{min-height:42px;min-width:38px;justify-content:center}
+ #home svg{width:43px}#contact{padding:6px 8px;min-height:36px}
+ #track{left:calc(-1 * var(--pad))}
+ #mix,#wardrobe,#arcade,.lab{width:96vw;max-height:95dvh}
+ #rack{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #rack>*{min-width:0}#rack button{white-space:normal;overflow-wrap:anywhere}
+ #pads{padding:6px}#pads>div{gap:3px;grid-template-columns:36px repeat(8,minmax(0,1fr))}
+ #pads button{height:36px}#bpm{min-height:36px}
+ .mixTools button{padding:10px;font-size:13px;min-height:42px}
+ .gameFoot,.choices,.chips,.mixTools{gap:5px;flex-wrap:wrap}
+ .gameFoot button,.gameFoot #advance{padding:8px;font-size:13px;flex:auto}
+ #board button,.choices>*,.row>*,.chips>*{min-width:0;overflow-wrap:anywhere}
+ #board .row button{font-size:11px}
+ #swatches button{min-height:0}#swatches{gap:5px}
+ .clActions button{min-height:44px}
+ #exitGame,#leaveMix,#close{min-width:42px;min-height:42px}
+ .lab{padding:14px}
+ #field[open]{padding:8px;gap:6px}
+ #scroll,#sound,#chapters{min-height:40px}
+ #scroll{min-width:40px}#sound{font-size:10px}#chapters{padding:4px;gap:4px;font-size:10px}
+ footer{--gutter:35px}
+ #transport{bottom:32px}
+ .touring #sound{position:static}
+}
+@media(max-width:355px){nav{gap:0;font-size:12px}nav button{min-width:34px}#home svg{width:36px}#contact{padding:5px}#chapters svg{display:none}}
+@media(max-aspect-ratio:4/5){
+ #copy,#copy.project{top:48%;height:calc(52% - 78px);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0 3vw}
+ #copy.project #bio,#bio{margin:1.2dvh auto 1.5dvh;line-height:1.29;max-width:93vw;font-size:clamp(14px,2dvh,18px)}
+ #copy #tag:not(:empty){margin:0 0 1dvh}
+ #copy h1{font-size:min(13vw,7dvh)}
+ #copy.project h1{font-size:min(10.6vw,5.5dvh)}
+ #copy #actions{margin:0 auto;flex-wrap:nowrap;gap:6px}
+ #copy #actions button{white-space:nowrap;min-height:42px;padding:9px 13px;font-size:clamp(13px,3.55vw,16px)}
+ #copy #actions #tour{padding-inline:6px}
+ #meta:not(:empty){margin-bottom:1dvh;line-height:1.25}
+ #pick{top:10%}
+}
+@media(max-aspect-ratio:4/5) and (max-height:770px){#copy #meta:not(:empty){display:none}}
+@media(max-aspect-ratio:4/5) and (max-height:640px){
+ #copy #bio,#copy.project #bio{font-size:13px;margin:6px auto 9px}
+ #copy.project h1{font-size:5dvh}
+ #tag{font-size:10px}
+ #copy #actions button{padding:7px 10px}
+}
+@media(min-aspect-ratio:4/5) and (max-height:600px){
+ header{top:4px}#contact{padding:6px 12px}#home svg{width:42px}nav{font-size:13px}
+ footer{--gutter:24px;font-size:10px}#chapters{padding:5px}#transport{bottom:14px}
+ #copy,#copy.project{left:4vw;max-width:47vw;top:49%}.flip #copy.project{left:52vw}
+ #copy.project h1{font-size:min(5.9vw,8.2dvh)}
+ #copy #bio,#copy.project #bio{font-size:clamp(12px,3.6dvh,15px);line-height:1.25;max-width:44vw;margin:8px 0}
+ #copy #actions{gap:6px;flex-wrap:nowrap;margin:0}
+ #copy #actions button{font-size:13px;padding:9px 12px;white-space:nowrap;min-height:38px}
+ #actions svg{display:none}
+ #copy #tag:not(:empty){margin-bottom:6px}
+ #field[open]{gap:4px;padding:5px 12px}
+ .hint{display:none}
+ .touring #sound{position:static}
+}
+@media(hover:none){button:hover{transform:none}}
+#menuBtn{display:none}
+@media(max-width:620px){
+ nav :is(#contact,#about,#work){display:none}
+ nav{gap:1.4vw}
+ #home{width:48px}
+ nav :is(#closet,#studioBtn,#modesBtn){width:42px;height:44px}
+ #menuBtn{display:flex;gap:8px;align-items:center;border:1px solid #ffffff52;padding:0 12px;border-radius:40px}
+ article button{font-size:19px;min-height:48px;gap:12px}
+ article p,article .detail p{font-size:16px}
+ .head{margin-bottom:10px}
+ dialog:not(#field){max-height:92dvh}
+ #copy.project #bio{max-width:90vw}
+ #mix .mixTools{flex-wrap:nowrap}
+ #wardrobe .clActions{gap:4px}
+ .clActions button{font-size:clamp(11.5px,3.3vw,15px)}
+ #swatches button{position:relative}
+ #swatches button:after{content:'';position:absolute;inset:-8px -3px}
+ #rack .alt{min-height:38px}
+ #scroll i{margin-left:7px}
+}
+@media(max-height:600px) and (min-aspect-ratio:4/5){
+ footer{--gutter:32px}
+ #transport{bottom:25px}
+ #scroll{font-size:0}
+ #wardrobe canvas,#wardrobe.group img{width:auto;max-width:100%;height:auto;max-height:39dvh;margin:4px auto}
+ #wardrobe{padding:8px 16px}
+ #swatches{margin:10px auto}
+ #swatches button{width:26px}
+ .clTop strong{font-size:18px}
+ .clTop button{height:34px;width:34px}
+ .clActions button{padding:10px}
+ .labTop,.mixHead,.bar,.head{position:sticky;top:0;background:#17171a;z-index:3}
+}
+@media(max-width:760px) and (min-aspect-ratio:4/5){
+ #actions{gap:6px;flex-wrap:nowrap}
+ #actions button,#actions #play:not([hidden]){font-size:13px;padding:10px}
+ #actions svg{display:none}
+}
+@media(max-width:620px){
+ dialog{max-width:96vw}
+ #arcade .shell{padding:12px}
+ #arcade #board{min-height:210px}
+ #arcade .coach{min-height:52px}
+ #arcade .meters{margin:10px 0 8px}
+ #arcade .bar{font-size:11px}
+ #arcade .gameFoot{margin-top:10px}
+ #arcade .gameFoot button{min-height:42px}
+}
