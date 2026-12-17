@@ -2,7 +2,7 @@
 export function track(canvas,count){
  const c=canvas.getContext('2d')
  let facing=1,elapsed=0,last=0,remain=0
- return (pos,old,t,quiet)=>{
+ return (pos,old,t,quiet,color)=>{
  const width=innerWidth,unit=width<620?1.5:2,dpr=Math.min(2,devicePixelRatio)
  if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(60*dpr)){
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(60*dpr)
@@ -19,7 +19,7 @@ export function track(canvas,count){
  for(let j=0;j<count;j++)rect(unit*9+(width-unit*18)*j/(count-1)-1,54,3,6,j<=pos?'#ffbf8b':'#827f7c')
  c.translate(Math.round(x),56);c.scale(facing*unit,unit)
  const stride=moving?Math.sin(elapsed):0,hop=Math.round(Math.abs(stride)*2)
- const skin='#ce8c63',sole='#fff1d8',navy='#355a9d'
+ const skin='#ce8c63',sole='#fff1d8',navy=color
  if(moving)for(let i=0;i<4;i++)rect(-11-i*2,-2-((i*3+Math.floor(t/70))%7),2+i%2,1,i%2?'#ff844b':'#ffffff8c')
  c.translate(0,-hop)
  for(let j of [-1,1]){

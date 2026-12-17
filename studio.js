@@ -167,6 +167,23 @@ function globe(k,rx,ry){
 export function studio(ctx){
  C=ctx
  const machine=workstation(),modules=chip(),pass=badge(),money=coin(),models=[machine,null,money,turbine(),null,machine,satellite(),machine,pass,modules,pass,money,null]
+ const legends=['</> AI ML','01 ? !','₹ % +','Hz Δ °C','AI → ƒ','Aa >_ ↵','☾ 01 ✦','UI UX JS','ML 01 ✓','Py JS AI','CS π Σ','★ 01 +','@ → ✉']
+ const keys=[0,1,2].map(j=>slab(group(),0,0,0,113,110,37,18,()=>j===1?accent:ivory,()=>{
+ box(-49,-49,98,95,j===1?accent:plastic(),14)
+ text(legends[id].split(' ')[j],0,15,j===0&&id===0?36:45,ink,'Mono','center')
+ }))
+ function orbit(front,s,angle,tilt,action){
+ keys.forEach((key,j)=>{
+ const a=j*tau/3-.54+time*.155+angle*.51
+ const z=sin(a)*.55+cos(a)*.34
+ if((z>0)!==front)return
+ const radius=706+action*64+Math.abs(phase)*290
+ key.position.set(radius*cos(a)+tilt*140,radius*.74*sin(a+.15)+sin(time*1.6+j)*28,z*420)
+ key.scale.setScalar(.9+.28*z)
+ key.rotation.set(-.35+tilt+.22*cos(a),.48*sin(time*.9+j)+.32,.36*cos(a*2)+angle*.45)
+ key.updateMatrixWorld(true);drawMesh(C,key,s)
+ })
+ }
  const files=assembly(),arts={}
  let stars=Array.from({length:185},()=>[Math.random(),Math.random(),Math.random()])
  return function render(k,clock,x,y,size,angle,tilt,action,color,tween,dx,dy,w,h,title){
@@ -192,6 +209,7 @@ export function studio(ctx){
  else dot(sx,sy,.3+q*.84,'#fff9')
  }
  C.save();C.translate(x,y+sin(time*1.38)*size*.022);C.scale(s,s)
+ orbit(false,s,angle,tilt,action)
  let p=models[k]
  let rx=-.33+tilt+.055*sin(.97*time),ry=-.52+angle+.10*sin(time*.69),rz=-.115+.048*sin(time*.85)
  if(k===0||k===5||k===7){
@@ -229,6 +247,7 @@ export function studio(ctx){
  p.updateMatrixWorld(true)
  for(let m of p.children)drawMesh(C,m,s)
  }
+ orbit(true,s,angle,tilt,action)
  C.restore()
  }
 }

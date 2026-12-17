@@ -1,3 +1,4 @@
+import {current} from './looks.js'
 import {guide} from './guide.js'
 const titles=['Spot the overlap','Signal watch','Route the work','Prompt lab']
 const help=[
@@ -34,7 +35,7 @@ export function arcade(music,open,go,projects,colors){
  function coach(msg,win=false){
  advice.textContent=msg
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,128,128)
- mini(64,232,230,1.2,0,win?.94:0,.24,0,0,false)
+ mini(64,232,230,1.2,0,win?.94:0,.24,0,0,false,current(i))
  }
  function meter(){
  $('#mission').textContent=score===3?'Challenge complete':(k===0?'Pairs matched':'Progress')+'  '+score+' / 3'

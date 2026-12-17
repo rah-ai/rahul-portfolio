@@ -1,7 +1,7 @@
 import * as T from './three.js'
 // Gouraud shaded Three.js meshes with a local depth buffer for the miniature.
 export function portrait(){
- const group=new T.Group(),size=252,half=size/2,scale=1.41
+ const group=new T.Group(),size=300,half=size/2,scale=1.28
  const canvas=document.createElement('canvas');canvas.width=canvas.height=size
  const c=canvas.getContext('2d'),img=c.createImageData(size,size),rgba=img.data,zmap=new Float32Array(size*size)
  const skin=[201,137,100],hair=[22,24,30],eye=[44,25,19],brow=[40,29,24]
@@ -36,6 +36,7 @@ export function portrait(){
  shape(0,17,54,6,6,6,[209,138,99])
  shape(0,33,51,14,2.2,3,[111,51,42],0,p=>p.y-=p.x*p.x*1.6)
  shape(0,36,50,10,1.9,2,[220,131,109])
+ const fringe=group.children.length
  shape(0,-41,7,65,40,54,hair,-.06)
  shape(-16,-46,27,54,26,38,hair,-.29)
  shape(38,-45,26,26,29,27,hair,-.35)
@@ -43,6 +44,37 @@ export function portrait(){
  let grain=shape(-8+j*1.7,-35-j*4.2,47-j*1.6,46-j*1.25,11,14,[21+j*.8,23+j*.9,28+j],-.13,p=>p.y+=.46*Math.sin(p.x*4+.3))
  grain.rotation.y=.02*j
  }
+ for(const obj of group.children.slice(fringe))obj.userData.fringe=true
+ // Layer accessories in the same depth buffer as the hair and face.
+ const gear=(kind,...args)=>{shape(...args).userData.kind=kind}
+ const gold=[255,182,39],ice=[230,242,253],ink=[27,29,49],mint=[36,208,164]
+ for(let j of [-1,1]){
+  for(let i=0;i<22;i++){
+   let a=i*Math.PI/11
+   gear('tie',j*23+17*Math.cos(a),6+15*Math.sin(a),61,3,3,3,gold)
+  }
+  gear('phones',j*66,4,0,15,27,28,ink)
+  gear('phones',j*72,4,4,11,21,23,[164,106,255])
+  gear('space',j*68,3,2,14,28,33,ice)
+  gear('space',j*76,2,4,7,18,20,[58,134,255])
+  gear('hat',j*30,-59,8,6,31,55,[255,202,55])
+ }
+ gear('tie',0,4,61,7,2,3,gold)
+ gear('phones',0,-29,-8,70,64,18,[187,143,255])
+ gear('hat',0,-48,0,74,48,74,gold)
+ gear('hat',0,-34,15,78,8,75,gold)
+ gear('hat',0,-60,4,7,39,69,[255,214,80])
+ gear('cap',0,-47,0,73,46,74,[14,128,106])
+ gear('cap',-15,-32,57,65,7,49,mint,.06)
+ gear('cap',0,-61,61,10,10,5,ice)
+ gear('band',0,-28,0,67,10,68,[204,38,48])
+ gear('band',0,-28,0,68,3,69,ice)
+ gear('grad',0,-63,0,64,26,60,ink)
+ gear('grad',0,-84,0,94,10,74,ink,-.07,p=>{p.x=Math.sign(p.x)*Math.abs(p.x)**.45;p.z=Math.sign(p.z)*Math.abs(p.z)**.45})
+ gear('grad',70,-51,15,2,40,2,gold)
+ gear('grad',70,-16,15,6,13,5,gold)
+ gear('space',0,-9,-26,79,88,65,ice)
+ gear('space',0,-60,1,71,35,66,ice)
  const v=new T.Vector3(),normal=new T.Vector3(),nmat=new T.Matrix3()
  function triangle(a,i,j,k,col){
  let x=a[i],y=a[i+1],dx=a[j]-x,dy=a[j+1]-y,ex=a[k]-x,ey=a[k+1]-y,det=dx*ey-ex*dy
@@ -58,9 +90,11 @@ export function portrait(){
  idx*=4;rgba[idx]=col[0]*l+spec;rgba[idx+1]=col[1]*l+spec*.91;rgba[idx+2]=col[2]*l+spec*.86;rgba[idx+3]=255
  }
  }
- return (ctx,matrix,blink)=>{
+ return (ctx,matrix,blink,kind)=>{
  zmap.fill(-1000);rgba.fill(0)
  for(let obj of group.children){
+ if(obj.userData.fringe&&['hat','cap'].includes(kind))continue
+ if(obj.userData.kind&&obj.userData.kind!==kind)continue
  if(blink&&lids.includes(obj)&&obj.position.y===3)continue
  obj.scale.y=blink&&lids.includes(obj)?.12:1
  obj.updateMatrix();obj.matrixWorld.multiplyMatrices(matrix,obj.matrix);for(let axis=12;axis<15;axis++)obj.matrixWorld.elements[axis]-=matrix.elements[axis]

@@ -1,3 +1,6 @@
+import {tunnel} from './tunnel.js'
+import {crew} from './crew.js'
+import {looks,current} from './looks.js'
 import {horizon} from './horizon.js'
 import {arcade} from './arcade.js'
 import {track} from './track.js'
@@ -118,6 +121,7 @@ function say(msg){
 }
 buddy.onclick=()=>{say([remarks[index],'Namaste!','Try dragging the model.',index===12?'My email is in Contact.':'Keep scrolling!'][replies++%4]);music.play('hello',replies-1)}
 await Promise.all(['700 200px Pen','30px Mono','900 64px Inter'].map(f=>document.fonts.load(f)))
+crew(()=>index,music,say)
 const render=studio(c),mini=guide(c),run=track($('#track'),projects.length)
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x)
 function frame(t){
@@ -127,7 +131,7 @@ function frame(t){
  let no=reduce.matches,goal=Math.min(projects.length-1,Math.max(0,scrollY/H))
  const f=no?1:1-Math.exp(-dt/115),old=pos
  pos+=(goal-pos)*f;if(Math.abs(pos-goal)<.001)pos=goal
- run(pos,old,t,no);extras.update(t,pos)
+ run(pos,old,t,no,looks[current(Math.round(pos))][2]);extras.update(t,pos)
  velocity+=(Math.min(1,Math.abs(pos-old)*900/dt)-velocity)*f
  const i=Math.round(pos),a=Math.floor(pos),b=Math.ceil(pos),frac=pos-a,u=ease(frac)
  if(i!==index){change(i);buddy.classList.remove('speaking');replies=0;turn=0}
@@ -138,13 +142,14 @@ function frame(t){
  const size=S*([0,5,7].includes(i)?.91:i===1?.75:1)
  c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H)
  const pan=no?0:pos-i
+ if(!no)tunnel(c,W,H,pos,arc,colors[i],dx,dy)
  c.save();c.globalAlpha=1-arc**7*.97
  horizon(c,W,H,time,x,colors[i],mobileNow)
  render(i,time,x,y,size*(1+.065*hover+arc*.29+(1-entry)*.53),turn+(no?0:dx*.42)+pan*2.72+(1-entry)*1.32,no?0:dy*.28,hover,colors[i],pan,dx,dy,W,H,projects[i][0])
  c.restore()
  let h=mobileNow?Math.min(W*.32,H*.166):Math.min(H*.284,W*.164)
  const bx=mobileNow?W*(.835-.074*arc):W*(.884-.768*side-.046*arc*(1-2*side)),by=mobileNow?H*.46:H*.837
- mini(bx,by-h*.09*arc,h,time,velocity,no?0:clamp(1-(t-wave)/2200),dx,dy,side,replies%4===2)
+ mini(bx,by-h*.09*arc,h,time,velocity,no?0:clamp(1-(t-wave)/2200),dx,dy,side,replies%4===2,current(i))
  buddy.style.left=bx+'px';buddy.style.top=(by-h*.09*arc)+'px';buddy.style.width=h*.74+'px';buddy.style.height=h+'px';buddy.classList.toggle('left',side>.5&&!mobileNow)
 }
 requestAnimationFrame(frame)
